@@ -1,0 +1,5 @@
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; }
+a { color: #A63A0A; }
+a:focus-visible { outline: 3px solid #F2B134; outline-offset: 3px; }
