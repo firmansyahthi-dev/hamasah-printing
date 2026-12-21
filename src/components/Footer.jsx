@@ -1,4 +1,4 @@
-import { ArrowUpRight, Instagram, MessageCircle, ArrowUp } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, ArrowUp } from 'lucide-react';
 
 const navigation = [
   { label: 'Beranda', href: '#beranda' },
