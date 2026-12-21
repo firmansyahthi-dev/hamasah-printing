@@ -1,13 +1,14 @@
-import { nomorWA, paket, minimalPesan, testimoni, fotoProduk, alamat, jamOperasional } from "./data";
+import { nomorWA, layanan, paket, minimalPesan, testimoni, fotoProduk, alamat, jamOperasional } from "./data";
 
 const pesan = {
-  konsultasi: "Halo Hamasah Printing, saya ingin konsultasi buku tahunan.",
+  konsultasi: "Halo Hamasah Printing, saya ingin konsultasi kebutuhan cetak.",
   hemat: "Halo Hamasah Printing, saya tertarik dengan Paket Hemat.",
   favorit: "Halo Hamasah Printing, saya tertarik dengan Paket Favorit.",
   eksklusif: "Halo Hamasah Printing, saya tertarik dengan Paket Eksklusif.",
 };
 
-const wa = (jenis) => `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan[jenis])}`;
+const waLink = (teks) => `https://wa.me/${nomorWA}?text=${encodeURIComponent(teks)}`;
+const wa = (jenis) => waLink(pesan[jenis]);
 
 export default function App() {
   return (
@@ -19,7 +20,7 @@ export default function App() {
     <nav style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "center", fontSize: "15px", fontWeight: "500" }}>
       <a href="#manfaat" style={{ color: "#14213D", textDecoration: "none", padding: "10px 0" }}>Manfaat</a>
       <a href="#testimoni" style={{ color: "#14213D", textDecoration: "none", padding: "10px 0" }}>Testimoni</a>
-      <a href="#paket" style={{ color: "#14213D", textDecoration: "none", padding: "10px 0" }}>Paket &amp; Harga</a>
+      <a href="#paket" style={{ color: "#14213D", textDecoration: "none", padding: "10px 0" }}>Layanan &amp; Harga</a>
       <a href={wa("konsultasi")} target="_blank" rel="noopener" style={{ background: "#14213D", color: "#FFFFFF", textDecoration: "none", padding: "10px 20px", borderRadius: "8px" }}>Chat WhatsApp</a>
     </nav>
   </div>
@@ -28,40 +29,40 @@ export default function App() {
 <section style={{ padding: "72px 24px 88px" }}>
   <div style={{ maxWidth: "1120px", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "center" }}>
     <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px", alignItems: "flex-start" }}>
-      <div style={{ background: "#FCEBC4", padding: "6px 14px", borderRadius: "6px", fontSize: "14px", fontWeight: "700" }}>Spesialis buku tahunan sekolah &amp; kampus</div>
-      <h1 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(36px, 5vw, 60px)", lineHeight: "1.12", fontWeight: "700" }}>Kenangan satu angkatan, jadi buku yang layak disimpan</h1>
-      <p style={{ margin: "0", fontSize: "18px", color: "#414B63", maxWidth: "520px" }}>Hamasah Printing mendampingi panitia dari konsep, desain layout, sampai cetak dan kirim. Panitia cukup kumpulkan foto dan cerita, sisanya kami bantu.</p>
+      <div style={{ background: "#FCEBC4", padding: "6px 14px", borderRadius: "6px", fontSize: "14px", fontWeight: "700" }}>Percetakan umum · Belasan tahun pengalaman</div>
+      <h1 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(36px, 5vw, 60px)", lineHeight: "1.12", fontWeight: "700" }}>Semua kebutuhan cetak Anda, dikerjakan oleh yang berpengalaman</h1>
+      <p style={{ margin: "0", fontSize: "18px", color: "#414B63", maxWidth: "520px" }}>Dari kartu nama, brosur, dan spanduk sampai buku tahunan. Hamasah Printing didukung tenaga profesional dan mesin cetak yang andal.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
         <a href={wa("konsultasi")} target="_blank" rel="noopener" style={{ background: "#A63A0A", color: "#FFFFFF", textDecoration: "none", fontWeight: "700", padding: "16px 28px", borderRadius: "8px" }}>Konsultasi Gratis via WhatsApp</a>
-        <a href="#paket" style={{ border: "2px solid #14213D", color: "#14213D", textDecoration: "none", fontWeight: "700", padding: "14px 26px", borderRadius: "8px" }}>Lihat Paket</a>
+        <a href="#paket" style={{ border: "2px solid #14213D", color: "#14213D", textDecoration: "none", fontWeight: "700", padding: "14px 26px", borderRadius: "8px" }}>Lihat Layanan</a>
       </div>
     </div>
     <div style={{ flex: "1 1 380px", minWidth: "0", background: "#14213D", borderRadius: "16px", padding: "28px", boxSizing: "border-box" }}>
       {fotoProduk
-? <img src={fotoProduk} alt="Buku tahunan cetakan Hamasah Printing" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: "8px", display: "block" }} />
-: <div style={{ width: "100%", aspectRatio: "4 / 5", background: "#E9E5DA", color: "#414B63", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700" }}>Foto buku tahunan Anda</div>}
+? <img src={fotoProduk} alt="Hasil cetak Hamasah Printing" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: "8px", display: "block" }} />
+: <div style={{ width: "100%", aspectRatio: "4 / 5", background: "#E9E5DA", color: "#414B63", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "700" }}>Foto hasil cetak atau workshop</div>}
     </div>
   </div>
 </section>
 
 <section id="manfaat" style={{ background: "#14213D", color: "#FFFFFF", padding: "88px 24px" }}>
   <div style={{ maxWidth: "1120px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
-    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2", maxWidth: "640px" }}>Bikin buku tahunan itu seru, sampai deadline datang</h2>
+    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2", maxWidth: "640px" }}>Cetakan yang salah itu mahal: waktu, biaya, dan nama baik</h2>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
       <div style={{ background: "#1F2E52", borderRadius: "12px", padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
-        <h3 style={{ margin: "0", fontSize: "19px" }}>Panitia kewalahan</h3>
-        <p style={{ margin: "0", color: "#C9D0E0" }}>Ratusan foto, biodata berantakan, revisi tak ada habisnya, sementara ujian sudah dekat.</p>
-        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Solusi: alur kerja dan format pengumpulan data sudah kami siapkan.</p>
+        <h3 style={{ margin: "0", fontSize: "19px" }}>File dan spesifikasi membingungkan</h3>
+        <p style={{ margin: "0", color: "#C9D0E0" }}>Bingung memilih bahan, ukuran, dan finishing, atau file desain belum siap cetak.</p>
+        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Tenaga profesional kami bantu cek file dan sarankan bahan yang pas.</p>
       </div>
       <div style={{ background: "#1F2E52", borderRadius: "12px", padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
-        <h3 style={{ margin: "0", fontSize: "19px" }}>Desain terasa pasaran</h3>
-        <p style={{ margin: "0", color: "#C9D0E0" }}>Template yang sama dipakai di mana-mana, cerita angkatan tidak terasa.</p>
-        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Solusi: tema dan layout disusun mengikuti karakter angkatan Anda.</p>
+        <h3 style={{ margin: "0", fontSize: "19px" }}>Hasil cetak mengecewakan</h3>
+        <p style={{ margin: "0", color: "#C9D0E0" }}>Warna meleset, potongan miring, atau jilid mudah lepas.</p>
+        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Mesin cetak andal untuk hasil yang tajam dan konsisten.</p>
       </div>
       <div style={{ background: "#1F2E52", borderRadius: "12px", padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
-        <h3 style={{ margin: "0", fontSize: "19px" }}>Takut hasil cetak mengecewakan</h3>
-        <p style={{ margin: "0", color: "#C9D0E0" }}>Warna meleset, jilid mudah lepas, atau buku datang setelah wisuda.</p>
-        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Solusi: cek proof sebelum cetak massal dan jadwal disepakati di awal.</p>
+        <h3 style={{ margin: "0", fontSize: "19px" }}>Pesanan molor dari jadwal</h3>
+        <p style={{ margin: "0", color: "#C9D0E0" }}>Acara sudah dekat, tetapi cetakan belum juga selesai.</p>
+        <p style={{ margin: "0", color: "#FFD477", fontWeight: "700" }}>Belasan tahun pengalaman, jadwal disepakati sejak awal.</p>
       </div>
     </div>
   </div>
@@ -69,7 +70,7 @@ export default function App() {
 
 <section id="testimoni" style={{ padding: "88px 24px" }}>
   <div style={{ maxWidth: "1120px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
-    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2" }}>Cerita dari panitia angkatan</h2>
+    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2" }}>Kata pelanggan kami</h2>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
       {testimoni.map((t, i) => (
 <figure key={i} style={{ margin: "0", background: "#FFFFFF", border: "2px dashed #B9B3A4", borderRadius: "12px", padding: "28px", display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -84,7 +85,20 @@ export default function App() {
 <section id="paket" style={{ background: "#F1EDE3", padding: "88px 24px" }}>
   <div style={{ maxWidth: "1120px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2" }}>Pilih paket sesuai anggaran angkatan</h2>
+      <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(28px, 3.6vw, 42px)", lineHeight: "1.2" }}>Layanan dan harga</h2>
+      <p style={{ margin: "0", color: "#414B63" }}>Harga akhir mengikuti bahan, ukuran, jumlah, dan finishing.</p>
+    </div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
+      {layanan.map((l) => (
+        <a key={l.nama} href={waLink(`Halo Hamasah Printing, saya mau tanya cetak ${l.nama}.`)} target="_blank" rel="noopener" style={{ background: "#FFFFFF", borderRadius: "12px", padding: "24px", textDecoration: "none", color: "#14213D", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <strong style={{ fontSize: "19px" }}>{l.nama}</strong>
+          <span>Mulai {l.harga} / {l.satuan}</span>
+          <span style={{ color: "#A63A0A", fontWeight: "700" }}>Tanya via WhatsApp</span>
+        </a>
+      ))}
+    </div>
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <h3 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "28px" }}>Paket Buku Tahunan</h3>
       <p style={{ margin: "0", color: "#414B63" }}>Harga per buku. Minimal pemesanan {minimalPesan} eksemplar.</p>
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
@@ -132,8 +146,8 @@ export default function App() {
 
 <section style={{ background: "#A63A0A", color: "#FFFFFF", padding: "88px 24px", textAlign: "center" }}>
   <div style={{ maxWidth: "720px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "22px", alignItems: "center" }}>
-    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(30px, 4vw, 46px)", lineHeight: "1.2" }}>Wisuda punya tanggal. Buku tahunan juga.</h2>
-    <p style={{ margin: "0", fontSize: "18px" }}>Ceritakan jumlah siswa dan target tanggal Anda. Kami bantu hitung paket dan jadwalnya.</p>
+    <h2 style={{ margin: "0", fontFamily: "Fraunces, serif", fontSize: "clamp(30px, 4vw, 46px)", lineHeight: "1.2" }}>Punya kebutuhan cetak? Ceritakan ke kami.</h2>
+    <p style={{ margin: "0", fontSize: "18px" }}>Kirim jenis cetakan, jumlah, dan target tanggalnya. Kami bantu hitung biayanya.</p>
     <a href={wa("konsultasi")} target="_blank" rel="noopener" style={{ background: "#FFFFFF", color: "#14213D", textDecoration: "none", fontWeight: "700", fontSize: "18px", padding: "18px 34px", borderRadius: "8px" }}>Chat Hamasah Printing di WhatsApp</a>
   </div>
 </section>
