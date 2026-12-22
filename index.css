@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #171719;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Global responsive layout fix */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+#root {
+  padding: 0;
+  text-align: left;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+main,
+section {
+  min-width: 0;
+  max-width: 100%;
+}
