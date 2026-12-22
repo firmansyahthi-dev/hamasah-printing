@@ -59,11 +59,11 @@ export default function Hero() {
             <div className="absolute -top-8 -right-8 w-40 h-40 bg-[#D51E42] rounded-full opacity-10 blur-2xl" />
 
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img
+              {/* <img
                 src="/images/komori.jpeg"
                 alt="Proses produksi percetakan"
                 className="w-full h-[380px] lg:h-[540px] object-cover"
-              />
+              /> */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 p-7 text-white">
                 <p className="text-sm text-white/70 mb-2">HAMASAH PRINTING</p>
